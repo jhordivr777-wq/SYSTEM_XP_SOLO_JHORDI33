@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#050810" />
+  <meta name="description" content="SYSTEM XP — sistema personal de progreso RPG" />
+  <link rel="manifest" href="manifest.json" />
+  <title>SYSTEM XP</title>
+  <link rel="stylesheet" href="tailwind.css">
+  <link rel="icon" href="icons/icon-192.png">
+  <link rel="apple-touch-icon" href="icons/icon-192.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dark">
+  <div id="particles"></div>
+  <div id="boot" class="boot fixed inset-0 z-[100]">
+    <div class="boot-art"></div>
+    <div class="boot-beam"></div>
+    <div class="boot-smoke s1"></div><div class="boot-smoke s2"></div>
+    <div id="bootEmbers" class="boot-embers"></div>
+    <div class="boot-vignette"></div>
+
+    <div class="boot-badge"><svg viewBox="0 0 20 20" width="13" height="13"><path d="M10 1l3 6 6 3-6 3-3 6-3-6-6-3 6-3z" fill="none" stroke="currentColor" stroke-width="1.6"/></svg><span>SYSTEM</span><i>//</i></div>
+
+    <div class="boot-content">
+      <div class="boot-emblem">
+        <svg viewBox="0 0 200 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="bgTri" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3e8ff"/><stop offset="1" stop-color="#9f7aea"/></linearGradient>
+          </defs>
+          <polygon class="hex1" points="100,6 184,54 184,166 100,214 16,166 16,54" fill="rgba(10,6,30,.55)" stroke="#6d5cff" stroke-width="1.6"/>
+          <polygon class="hex2" points="100,22 170,62 170,158 100,198 30,158 30,62" fill="none" stroke="rgba(139,120,255,.35)" stroke-width="1"/>
+          <circle cx="100" cy="110" r="52" fill="none" stroke="rgba(139,120,255,.22)" stroke-width="1"/>
+          <circle cx="100" cy="110" r="34" fill="none" stroke="rgba(139,120,255,.18)" stroke-width="1"/>
+          <path d="M100 4 L104 12 L100 20 L96 12Z" fill="#b9a6ff"/>
+          <g class="tri" fill="url(#bgTri)">
+            <path d="M100 52 L108 98 L100 176 L92 98Z"/>
+            <g id="wingL"><path d="M94 96 C76 96 58 86 46 62 C64 68 80 72 94 74Z"/><path d="M92 120 C80 124 66 118 58 104 C70 106 82 106 92 106Z"/><path d="M90 140 C82 146 72 144 66 134 C74 135 82 135 90 134Z"/></g>
+            <g transform="translate(200 0) scale(-1 1)"><path d="M94 96 C76 96 58 86 46 62 C64 68 80 72 94 74Z"/><path d="M92 120 C80 124 66 118 58 104 C70 106 82 106 92 106Z"/><path d="M90 140 C82 146 72 144 66 134 C74 135 82 135 90 134Z"/></g>
+          </g>
+        </svg>
+      </div>
+
+      <div class="boot-plate">
+        <div class="boot-title">SYSTEM</div>
+        <div class="boot-divider"><i></i><b></b><i></i></div>
+      </div>
+
+      <div class="boot-status"><span></span><em id="bootText">Inicializando...</em><span></span></div>
+
+      <div class="boot-btn-wrap">
+        <button id="startButton" class="boot-btn hidden" type="button"><span>ENTRAR AL SISTEMA</span><svg viewBox="0 0 24 24" width="22" height="22"><path d="M5 5l7 7-7 7M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+
+      <p class="boot-hint">“Música local original • puedes añadir tus propios archivos de audio.”</p>
+
+      <div class="boot-load">
+        <div class="boot-divider small"><i></i><b></b><i></i></div>
+        <div class="boot-track"><div id="bootBar" class="boot-fill" style="width:0%"></div></div>
+        <div id="bootPct" class="boot-pct">Cargando... 0%</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="app min-h-screen pb-28">
+    <header class="sticky top-0 z-50 glass border-b border-slate-800/90">
+      <div class="max-w-md mx-auto px-4 py-3 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-11 h-11 shrink-0 rounded-2xl bg-gradient-to-br from-cyan-300 via-blue-500 to-purple-600 text-slate-950 flex items-center justify-center shadow-glow"><i class="fa-solid fa-crosshairs text-lg"></i></div>
+          <div class="min-w-0"><div class="font-display font-bold tracking-[.15em] text-sm">SYSTEM XP <span class="text-[8px] font-mono tracking-normal px-1.5 py-0.5 rounded-full border border-cyan-400/30 bg-cyan-400/10 text-cyan-200">V5</span></div><div id="dateLabel" class="text-[9px] text-slate-500 font-mono truncate">CARGANDO...</div></div>
+        </div>
+        <div class="flex items-center gap-2">
+          <button id="soundBtn" class="btn w-9 h-9 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-cyan-200"><i id="soundIcon" class="fa-solid fa-volume-xmark text-xs"></i></button><button id="musicBtn" title="Cambiar música" class="btn w-9 h-9 rounded-xl bg-slate-950 border border-slate-800 text-slate-400 hover:text-cyan-200"><i id="musicIcon" class="fa-solid fa-music text-xs"></i></button>
+          <button id="dayBtn" class="btn text-[9px] font-mono px-2.5 py-2 rounded-xl bg-slate-950 border border-slate-800 text-slate-300"><i class="fa-regular fa-calendar-check text-cyan-300 mr-1"></i><span id="dayLabel">HOY</span></button>
+        </div>
+      </div>
+      <div id="dayMenu" class="hidden absolute right-4 top-16 z-50 w-48 rounded-2xl bg-slate-950/95 border border-slate-800 shadow-2xl p-2">
+        <div class="px-2 pb-2 text-[9px] uppercase tracking-wider font-mono text-slate-600">Modo de prueba</div>
+        <div id="dayOptions" class="space-y-1"></div>
+      </div>
+    </header>
+
+    <main class="max-w-md mx-auto px-4 pt-4 space-y-4">
+      <div id="toastBox" class="fixed top-20 left-1/2 -translate-x-1/2 z-[80] pointer-events-none w-max max-w-[92vw]"></div>
+      <div id="xpBox" class="fixed top-28 left-1/2 -translate-x-1/2 z-[79] pointer-events-none"></div>
+
+      <section id="view-home" class="space-y-4">
+        <div id="playerPanel" class="hud scan rounded-[1.5rem] card p-4 overflow-hidden">
+          <div class="gridGlow absolute inset-0 opacity-20 pointer-events-none"></div>
+          <div class="absolute -right-10 -top-12 w-40 h-40 rounded-full bg-cyan-500/5 blur-3xl pointer-events-none"></div>
+          <div class="relative">
+            <div class="hero">
+              <img id="avatarBg" class="hero-bg" alt="" src="avatars/avatar_1.png">
+              <div class="hero-rays"></div>
+              <span id="rankMini" class="hero-rank">E</span>
+              <div id="streakBox" class="hero-streak"><i class="fa-solid fa-fire"></i><span id="streak" class="font-mono font-black text-lg leading-none mt-1">0</span><small class="font-mono text-[7px]">DÍAS</small></div>
+              <div class="hero-float">
+                <div id="avatarFrame" class="avatarFrame">
+                  <div id="avatarAura" class="avatarAura"></div>
+                  <img id="avatarImg" class="avatarImg" src="avatars/avatar_1.png" alt="Avatar del jugador">
+                  <span id="musicBadge" class="music-badge"><i class="fa-solid fa-music"></i></span>
+                  <span id="avatarLevelTag" class="avatarLevel">NIVEL 1</span>
+                  <div class="hero-plate">
+                    <div class="flex items-center gap-2"><h2 id="name" class="font-display text-2xl font-bold truncate">Jugador</h2><span id="rankChip" class="text-[8px] font-mono px-2 py-1 rounded-full border border-white/20 bg-black/40 text-slate-200">RANGO E</span></div>
+                    <div class="flex items-center gap-2 mt-1"><span id="level" class="font-mono font-black text-cyan-200">NIVEL 2</span><span class="text-slate-600">•</span><span id="totalXp" class="text-[10px] font-mono text-slate-300">180 XP</span></div>
+                    <div id="rankTitle" class="text-[9px] text-slate-400 mt-1 font-mono">ASPIRANTE</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-4">
+              <div class="flex items-end justify-between font-mono text-[9px]"><span class="text-slate-500">PROGRESO AL SIGUIENTE NIVEL</span><span id="progressText" class="text-cyan-200">80 / 200 XP</span></div>
+              <div class="progress-shine h-3 rounded-full bg-slate-950 border border-slate-800 p-[2px] mt-1.5"><div id="progressBar" class="h-full rounded-full bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-500" style="width:40%"></div></div>
+              <div class="grid grid-cols-3 text-[8px] font-mono text-slate-600 mt-1"><span id="levelMin">100 XP</span><span id="toNext" class="text-center">FALTAN 120 XP</span><span id="levelNext" class="text-right">300 XP</span></div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 mt-4">
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5"><div class="text-[8px] uppercase text-slate-600 font-mono">XP Hoy</div><div id="xpToday" class="text-base font-black text-emerald-300 font-mono">0</div></div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5"><div class="text-[8px] uppercase text-slate-600 font-mono">Mes</div><div id="xpWeek" class="text-base font-black text-cyan-200 font-mono">0</div></div>
+              <div class="rounded-xl bg-slate-950/70 border border-slate-800 p-2.5"><div class="text-[8px] uppercase text-slate-600 font-mono">Completadas</div><div id="totalMissions" class="text-base font-black text-purple-300 font-mono">0</div></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between rounded-xl bg-slate-950/90 border border-slate-800 px-3 py-2.5">
+          <div class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-cyan-300 animate-pulse"></span><div><div id="routineTitle" class="text-[9px] font-black tracking-wider text-slate-200">MISIONES DE HOY</div><div id="routineSubtitle" class="text-[8px] text-slate-600 font-mono">Lunes a viernes • ESFM</div></div></div>
+          <span id="routineDay" class="text-[8px] font-mono text-slate-500">HOY</span>
+        </div>
+
+        <div class="space-y-2">
+          <div class="flex items-center justify-between"><h3 class="font-display text-sm font-bold tracking-wider text-slate-200"><i class="fa-solid fa-list-check text-cyan-300 mr-1"></i> MISIÓN DIARIA</h3><span id="countBadge" class="text-[8px] font-mono text-slate-600">0/0</span></div>
+          <button type="button" id="xpEditBtn" class="btn mb-2 mr-4 text-[9px] font-mono text-cyan-200">✎ Modificar mi XP</button><button type="button" id="notifyBtn" class="btn mb-2 text-[9px] font-mono text-slate-500"></button>
+          <div id="todayMissions" class="space-y-2"></div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2">
+          <button id="manualBtn" class="btn py-3 rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-200 text-[9px] font-black font-mono hover:bg-cyan-400/10"><i class="fa-solid fa-plus-circle mr-1"></i> MISIÓN MANUAL</button>
+          <button id="systemStatusBtn" class="btn py-3 rounded-xl border border-purple-400/15 bg-purple-400/5 text-purple-200 text-[9px] font-black font-mono"><i class="fa-solid fa-signal mr-1"></i> ESTADO DEL SISTEMA</button>
+        </div>
+
+        <div class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3.5">
+          <div class="flex items-center justify-between"><span class="text-[9px] uppercase tracking-wider font-mono text-slate-600">PRINCIPIO DEL SISTEMA</span><span class="text-[8px] font-mono text-cyan-300">♾️</span></div>
+          <p class="text-[10px] text-slate-400 leading-relaxed mt-2">No se trata de hacerlo todo. Se trata de acumular progreso constante. El XP ganado es permanente y el nivel no tiene límite.</p>
+        </div>
+      </section>
+
+      <section id="view-missions" class="hidden space-y-4">
+        <div><div class="font-display text-xl font-bold tracking-wider"><i class="fa-solid fa-crosshairs text-cyan-300 mr-2"></i>BANCO DE MISIONES</div><p class="text-[9px] text-slate-600 mt-1 font-mono">Rutinas configuradas • lunes a domingo</p></div>
+        <button id="newMissionBtn" class="btn w-full py-3 rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-200 text-[9px] font-black font-mono"><i class="fa-solid fa-plus mr-1"></i> NUEVA MISIÓN</button>
+        <div id="allMissions" class="space-y-2"></div>
+      </section>
+
+      <section id="view-cal" class="hidden space-y-4">
+        <div><div class="font-display text-xl font-bold tracking-wider"><i class="fa-solid fa-calendar-days text-cyan-300 mr-2"></i>CALENDARIO</div><p class="text-[9px] text-slate-600 mt-1 font-mono">XP por día • toca un día para ver el detalle</p></div>
+        <div class="flex items-center justify-between"><button id="calPrev" class="btn w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 text-slate-300"><i class="fa-solid fa-chevron-left"></i></button><div id="calTitle" class="font-display font-bold tracking-wider text-sm"></div><button id="calNext" class="btn w-10 h-10 rounded-xl bg-slate-950 border border-slate-800 text-slate-300"><i class="fa-solid fa-chevron-right"></i></button></div>
+        <div class="grid grid-cols-7 gap-1.5 text-center text-[8px] font-mono text-slate-600"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div id="calGrid" class="grid grid-cols-7 gap-1.5"></div>
+        <div id="weekSummary" class="rounded-2xl bg-slate-950/80 border border-slate-800 p-3 text-[10px] font-mono text-slate-400 space-y-2"></div>
+        <div id="calStats" class="grid grid-cols-2 gap-2"></div>
+        <div id="calAttrs" class="space-y-2"></div>
+        <div id="calDay" class="space-y-2"></div>
+      </section>
+
+      <section id="view-attrs" class="hidden space-y-4">
+        <div><div class="font-display text-xl font-bold tracking-wider"><i class="fa-solid fa-chart-simple text-cyan-300 mr-2"></i>ATRIBUTOS</div><p class="text-[9px] text-slate-600 mt-1 font-mono">Distribución de tu experiencia</p></div>
+        <div id="radar"></div>
+        <div class="flex flex-wrap gap-3"><button type="button" id="attrAdd" class="btn text-[9px] font-mono text-cyan-200">+ Añadir atributo</button><button type="button" id="attrRen" class="btn text-[9px] font-mono text-cyan-200">✎ Renombrar</button><button type="button" id="attrDel" class="btn text-[9px] font-mono text-slate-500">Quitar</button></div>
+        <div id="attrs" class="space-y-2"></div>
+      </section>
+
+      <section id="view-ach" class="hidden space-y-4">
+        <div><div class="font-display text-xl font-bold tracking-wider"><i class="fa-solid fa-trophy text-amber-300 mr-2"></i>LOGROS</div><p class="text-[9px] text-slate-600 mt-1 font-mono">Desbloqueos por progreso real</p></div>
+        <div id="achievements" class="space-y-2"></div>
+        <div><div class="flex items-center justify-between gap-3 mb-2"><div class="font-display text-sm font-bold tracking-wider text-slate-300">MISIONES ESPECIALES</div><button type="button" id="newSpecialBtn" class="btn shrink-0 px-3 py-2 rounded-xl bg-purple-400/15 border border-purple-400/30 text-purple-200 text-[9px] font-black">+ AÑADIR</button></div><div id="special" class="space-y-2"></div></div>
+        <div><div class="flex items-center justify-between gap-3 mb-2"><div class="font-display text-sm font-bold tracking-wider text-slate-300">BOSS FIGHTS — ESFM</div><button type="button" id="addBoss" class="btn shrink-0 px-3 py-2 rounded-xl bg-purple-400/15 border border-purple-400/30 text-purple-200 text-[9px] font-black">+ AÑADIR</button></div><div id="bosses" class="space-y-2"></div></div>
+      </section>
+
+      <section id="view-more" class="hidden space-y-4">
+        <div><div class="font-display text-xl font-bold tracking-wider"><i class="fa-solid fa-clock-rotate-left text-cyan-300 mr-2"></i>HISTORIAL</div><p class="text-[9px] text-slate-600 mt-1 font-mono">Registro permanente de experiencia</p></div>
+        <div id="history" class="space-y-2"></div>
+        <div><div class="flex items-center justify-between gap-3 mb-2"><div class="font-display text-sm font-bold tracking-wider text-slate-300">RECOMPENSAS</div><button type="button" id="addReward" class="btn shrink-0 px-3 py-2 rounded-xl bg-purple-400/15 border border-purple-400/30 text-purple-200 text-[9px] font-black">+ AÑADIR</button></div><div id="rewards" class="space-y-2"></div></div>
+        <div class="grid grid-cols-2 gap-2"><button id="exportBtn" class="btn py-3 rounded-xl border border-cyan-400/20 bg-cyan-400/5 text-cyan-200 text-[9px] font-black font-mono"><i class="fa-solid fa-download mr-1"></i> EXPORTAR</button><button id="importBtn" class="btn py-3 rounded-xl border border-purple-400/20 bg-purple-400/5 text-purple-200 text-[9px] font-black font-mono"><i class="fa-solid fa-upload mr-1"></i> IMPORTAR</button><input id="importFile" type="file" accept="application/json" class="hidden"></div>
+        <div><button id="resetBtn" class="btn w-full py-3 rounded-xl border border-red-400/15 bg-red-400/5 text-red-300 text-[9px] font-black font-mono"><i class="fa-solid fa-triangle-exclamation mr-1"></i> RESTABLECER PROGRESO</button></div>
+      </section>
+    </main>
+
+    <nav class="fixed bottom-0 left-0 right-0 z-50 glass border-t border-slate-800/90 px-2 py-2">
+      <div class="max-w-md mx-auto grid grid-cols-6 gap-1 text-[8px] font-mono">
+        <button class="nav btn py-1.5 text-cyan-200" data-view="home"><i class="fa-solid fa-house-chimney text-sm block mb-1"></i>INICIO</button>
+        <button class="nav btn py-1.5 text-slate-600" data-view="missions"><i class="fa-solid fa-crosshairs text-sm block mb-1"></i>MISIONES</button>
+        <button class="nav btn py-1.5 text-slate-600" data-view="cal"><i class="fa-solid fa-calendar-days text-sm block mb-1"></i>CALENDARIO</button>
+        <button class="nav btn py-1.5 text-slate-600" data-view="attrs"><i class="fa-solid fa-chart-pie text-sm block mb-1"></i>ATRIBUTOS</button>
+        <button class="nav btn py-1.5 text-slate-600" data-view="ach"><i class="fa-solid fa-trophy text-sm block mb-1"></i>LOGROS</button>
+        <button class="nav btn py-1.5 text-slate-600" data-view="more"><i class="fa-solid fa-bars-staggered text-sm block mb-1"></i>MÁS</button>
+      </div>
+    </nav>
+  </div>
+
+  <div id="modal" class="modal hidden fixed inset-0 z-[90] items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-950 border border-cyan-300/20 p-4 shadow-2xl hud">
+      <div class="flex items-center justify-between"><div class="font-display font-bold tracking-wider">REGISTRAR MISIÓN</div><button id="closeModal" class="btn w-9 h-9 rounded-xl bg-slate-900 text-slate-500"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="manualForm" class="space-y-3 mt-4">
+        <div><label class="block text-[8px] uppercase font-mono tracking-wider text-slate-600 mb-1">Nombre</label><input id="mName" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none focus:border-cyan-400/50" required placeholder="Ej. Repaso de Matemáticas"></div>
+        <div class="grid grid-cols-2 gap-2"><div><label class="block text-[8px] uppercase font-mono tracking-wider text-slate-600 mb-1">Atributo</label><select id="mAttr" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none"><option>Conocimiento</option><option>Tecnología</option><option>Físico</option><option>Combate</option><option>Baile</option><option>Oratoria</option><option>Social</option><option>Apariencia</option></select></div><div><label class="block text-[8px] uppercase font-mono tracking-wider text-slate-600 mb-1">XP</label><input id="mXp" type="number" min="1" max="5000" value="30" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none"></div></div>
+        <div><label class="block text-[8px] uppercase font-mono tracking-wider text-slate-600 mb-1">Nota</label><input id="mNote" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none" placeholder="Opcional"></div>
+        <div class="grid grid-cols-2 gap-2"><button type="button" id="cancelManual" class="btn py-3 rounded-xl bg-slate-900 border border-slate-800 text-slate-400 text-[9px] font-black">CANCELAR</button><button type="submit" class="btn py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-[9px] font-black">COMPLETAR</button></div>
+      </form>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal hidden fixed inset-0 z-[90] items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-950 border border-cyan-300/20 p-4 shadow-2xl hud">
+      <div class="flex items-center justify-between"><div id="editTitle" class="font-display font-bold tracking-wider">NUEVA MISIÓN</div><button type="button" id="closeEdit" class="btn w-9 h-9 rounded-xl bg-slate-900 text-slate-500"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="editForm" class="space-y-3 mt-4">
+        <input id="eName" required placeholder="Nombre de la misión" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none">
+        <div class="grid grid-cols-2 gap-2"><select id="eDay" class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs"></select><select id="eAttr" class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs"></select></div>
+        <div class="grid grid-cols-2 gap-2"><input id="eXp" type="number" min="1" value="20" class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs"><input id="eTime" type="time" value="18:00" class="rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs"></div>
+        <input id="eDesc" maxlength="120" placeholder="Descripción (opcional)" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none">
+        <label id="eAllRow" class="hidden flex items-center gap-2 text-[9px] font-mono text-slate-500"><input id="eAll" type="checkbox"> Aplicar a todos los días con esta misión</label>
+        <button class="btn w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-[9px] font-black">GUARDAR MISIÓN</button>
+      </form>
+    </div>
+  </div>
+  <div id="specialModal" class="modal hidden fixed inset-0 z-[90] items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-950 border border-purple-400/20 p-4 shadow-2xl hud">
+      <div class="flex items-center justify-between"><div class="font-display font-bold tracking-wider">NUEVA MISIÓN ESPECIAL</div><button type="button" id="closeSpecial" class="btn w-9 h-9 rounded-xl bg-slate-900 text-slate-500"><i class="fa-solid fa-xmark"></i></button></div>
+      <form id="specialForm" class="space-y-3 mt-4">
+        <input id="spName" required maxlength="80" placeholder="Nombre de la misión" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none">
+        <select id="spRank" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none"><option value="RARA">RARA</option><option value="ÉPICA">ÉPICA</option><option value="LEGENDARIA">LEGENDARIA</option></select>
+        <select id="spAttr" class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none"></select>
+        <input id="spXp" type="number" min="1" step="1" value="300" required class="w-full rounded-xl bg-slate-900 border border-slate-800 px-3 py-3 text-xs outline-none">
+        <button class="btn w-full py-3 rounded-xl bg-gradient-to-r from-cyan-400 to-blue-500 text-slate-950 text-[9px] font-black">GUARDAR MISIÓN</button>
+      </form>
+    </div>
+  </div>
+  <div id="statusModal" class="modal hidden fixed inset-0 z-[90] items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-slate-950 border border-purple-400/20 p-5 shadow-2xl hud">
+      <div class="flex items-center justify-between"><div class="font-display font-bold tracking-wider">ESTADO DEL SISTEMA</div><button id="closeStatus" class="btn w-9 h-9 rounded-xl bg-slate-900 text-slate-500"><i class="fa-solid fa-xmark"></i></button></div>
+      <div class="mt-4 space-y-2 font-mono text-[9px]"><div class="flex justify-between bg-slate-900/80 rounded-xl p-3"><span class="text-slate-600">MODO</span><span id="statusMode" class="text-cyan-200">LOCAL</span></div><div class="flex justify-between bg-slate-900/80 rounded-xl p-3"><span class="text-slate-600">ALMACENAMIENTO</span><span id="statusStorage" class="text-emerald-300">LOCALSTORAGE</span></div><div class="flex justify-between bg-slate-900/80 rounded-xl p-3"><span class="text-slate-600">NIVEL</span><span id="statusLevel" class="text-white">2</span></div><div class="flex justify-between bg-slate-900/80 rounded-xl p-3"><span class="text-slate-600">RANGO</span><span id="statusRank" class="text-white">E</span></div><div class="flex justify-between bg-slate-900/80 rounded-xl p-3"><span class="text-slate-600">MISIÓN</span><span class="text-emerald-300">OPERATIVA</span></div></div>
+      <div class="mt-4 space-y-2"><div class="p-3 rounded-xl border border-cyan-400/10 bg-cyan-400/5 text-[9px] text-slate-500 leading-relaxed">Música: SYSTEM / BOSS. Los efectos se pueden activar por separado.</div><div class="p-3 rounded-xl border border-cyan-400/10 bg-cyan-400/5 text-[9px] text-slate-500 leading-relaxed">Google Sheets V6: <span id="statusConnection" class="text-cyan-200">PENDIENTE / SIN CONEXIÓN</span>. Se sincronizan catálogos, historial, metas y configuración.</div></div>
+    </div>
+  </div>
+
+
+  <audio id="fxMission" preload="auto" src="audio/mission_complete.mp3"></audio>
+  <audio id="fxLevel" preload="auto" src="audio/level_up.mp3"></audio>
+  <audio id="fxNotify" preload="auto" src="audio/notificaciones.mp3"></audio>
+  <audio id="fxRank" preload="auto" src="audio/rank_up.mp3"></audio>
+
+<script src="js/app.js"></script>
+<script src="js/streak.js"></script>
+<script src="js/goals.js"></script>
+<script src="js/seasons.js"></script>
+<script src="js/charts.js"></script>
+<script src="js/system.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
